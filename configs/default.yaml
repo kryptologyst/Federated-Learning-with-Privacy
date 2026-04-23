@@ -1,0 +1,48 @@
+# Default configuration for federated learning with privacy
+
+# Experiment settings
+experiment_name: "federated_learning_privacy"
+seed: 42
+device: "auto"
+
+# Data settings
+num_clients: 10
+samples_per_client: 100
+input_dim: 10
+num_classes: 2
+test_size: 0.2
+
+# Model settings
+model_type: "mlp"
+hidden_dims: [64, 32]
+dropout: 0.1
+
+# Training settings
+num_rounds: 50
+local_epochs: 3
+batch_size: 32
+learning_rate: 0.01
+weight_decay: 1e-4
+
+# Privacy settings
+use_differential_privacy: true
+epsilon: 1.0
+delta: 1e-5
+max_grad_norm: 1.0
+noise_multiplier: 1.1
+
+# Federated learning settings
+aggregation_method: "fedavg"  # fedavg, fedprox
+mu: 0.01  # for FedProx
+client_fraction: 1.0
+non_iid_alpha: 0.5  # for non-IID data generation
+
+# Evaluation settings
+eval_frequency: 5
+save_frequency: 10
+
+# Logging and output
+log_level: "INFO"
+output_dir: "outputs"
+save_models: true
+save_plots: true
